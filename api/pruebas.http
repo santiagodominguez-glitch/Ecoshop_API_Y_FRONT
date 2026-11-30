@@ -1,0 +1,74 @@
+### Pruebas de la API de Ecoshop (REST Client en VS Code)
+### Asegurate de tener la API prendida con: npm run dev
+
+### 1. Verificar que la API responde
+GET http://localhost:3001/
+
+### 2. Listar todos los productos
+GET http://localhost:3001/api/productos
+
+### 3. Filtrar productos por categoria
+GET http://localhost:3001/api/productos?categoria=cocina
+
+### 4. Obtener un producto por ID
+GET http://localhost:3001/api/productos/1
+
+### 5. Error 404: producto inexistente
+GET http://localhost:3001/api/productos/999
+
+### 6. Crear un producto nuevo (201)
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Bombillo LED 9W pack x4",
+  "categoria": "oficina",
+  "precio": 48000,
+  "wattsAntes": 240,
+  "wattsDespues": 36,
+  "horasDia": 6
+}
+
+### 7. Error 400: datos invalidos
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "categoria": "otra",
+  "precio": -10,
+  "wattsAntes": 100,
+  "wattsDespues": 200,
+  "horasDia": 30
+}
+
+### 8. Modificar un producto (200)
+PUT http://localhost:3001/api/productos/10
+Content-Type: application/json
+
+{
+  "nombre": "Bombillo LED 9W pack x6",
+  "categoria": "oficina",
+  "precio": 65000,
+  "wattsAntes": 360,
+  "wattsDespues": 54,
+  "horasDia": 6
+}
+
+### 9. Eliminar un producto (204)
+DELETE http://localhost:3001/api/productos/10
+
+### 10. Crear un pedido (201)
+POST http://localhost:3001/api/pedidos
+Content-Type: application/json
+
+{
+  "cliente": "Santiago Dominguez",
+  "productos": [
+    { "id": 1, "nombre": "Estufa de inducción 2 puestos", "precio": 450000, "cantidad": 1 },
+    { "id": 9, "nombre": "Enchufe inteligente con medidor Wi-Fi", "precio": 39000, "cantidad": 2 }
+  ]
+}
+
+### 11. Listar pedidos (200)
+GET http://localhost:3001/api/pedidos

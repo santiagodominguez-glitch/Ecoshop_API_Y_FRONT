@@ -1,0 +1,15 @@
+{
+  "name": "ecoshop-api",
+  "version": "1.0.0",
+  "description": "API REST en capas para la tienda Ecoshop (Actividad 3)",
+  "type": "module",
+  "scripts": {
+    "crear-bd": "node --disable-warning=ExperimentalWarning src/crearBd.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/servidor.js",
+    "start": "node --disable-warning=ExperimentalWarning src/servidor.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
