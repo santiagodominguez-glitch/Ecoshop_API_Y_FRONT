@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Base de datos SQLite (se genera con npm run crear-bd)
+api/datos/*.db
+api/datos/*.db-journal
+
+# Compilacion de Next.js
+front/.next/
+front/out/
+
+# Otros
+.DS_Store
+*.log
